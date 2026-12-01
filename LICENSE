@@ -1,0 +1,17 @@
+AutoBus-12V Sample Preview License Agreement (v1.0)
+Copyright (c) 2026 AutoBus Data. All rights reserved.
+
+1. EVALUATION GRANT
+   AutoBus Data grants You a non-exclusive, revocable license to download and
+   inspect the 1,000-row sample files (`autobus_12v_sample_1000.*`) solely to
+   evaluate schema compatibility, sensor characteristics, and data quality prior
+   to purchasing a full license of AutoBus-12V (144,000 windows).
+
+2. RESTRICTIONS
+   You may NOT resell, bundle into commercial products, or redistribute modified
+   derivatives as a competing dataset. For academic or commercial use of the
+   full 144,000-window dataset, purchase a Personal ($39), Commercial Team
+   ($179), or Enterprise AI ($499) license from AutoBus Data.
+
+3. DISCLAIMER
+   PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND.

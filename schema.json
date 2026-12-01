@@ -1,0 +1,295 @@
+{
+  "dataset": "AutoBus-12V",
+  "version": "1.0.0",
+  "publisher": "AutoBus Data",
+  "num_columns": 41,
+  "columns": [
+    {
+      "name": "window_id",
+      "dtype": "string",
+      "group": "indexing",
+      "unit": "-",
+      "desc": "Deterministic window identifier W000001..W144000 sorted by episode_id and step_in_episode."
+    },
+    {
+      "name": "episode_id",
+      "dtype": "string",
+      "group": "indexing",
+      "unit": "-",
+      "desc": "Reconstructed continuous trajectory segment ID (EP_00001..EP_18858 valid, EP_18859..EP_19938 isolated packet dropouts)."
+    },
+    {
+      "name": "step_in_episode",
+      "dtype": "int32",
+      "group": "indexing",
+      "unit": "step",
+      "desc": "0-based chronological step index within each reconstructed episode (~0.10 s sliding-window stride)."
+    },
+    {
+      "name": "split",
+      "dtype": "string",
+      "group": "indexing",
+      "unit": "-",
+      "desc": "Zero-leakage episode-grouped partition: train (80%), val (10%), or test (10%)."
+    },
+    {
+      "name": "v_bus_mean_v",
+      "dtype": "float64",
+      "group": "telemetry",
+      "unit": "V",
+      "desc": "Window mean 12V DC bus voltage measured by INA219 high-side sensor (4 mV LSB)."
+    },
+    {
+      "name": "v_bus_std_v",
+      "dtype": "float64",
+      "group": "telemetry",
+      "unit": "V",
+      "desc": "Window standard deviation of 12V DC bus voltage."
+    },
+    {
+      "name": "v_bus_min_v",
+      "dtype": "float64",
+      "group": "telemetry",
+      "unit": "V",
+      "desc": "Window minimum 12V DC bus voltage (0.0 V indicates I2C zero-read brownout/glitch)."
+    },
+    {
+      "name": "v_bus_max_v",
+      "dtype": "float64",
+      "group": "telemetry",
+      "unit": "V",
+      "desc": "Window maximum 12V DC bus voltage (32.764 V indicates INA219 0xFFFF register spike)."
+    },
+    {
+      "name": "shunt_current_mean_ma",
+      "dtype": "float64",
+      "group": "telemetry",
+      "unit": "mA",
+      "desc": "Window mean auxiliary shunt current from INA219."
+    },
+    {
+      "name": "shunt_current_std_ma",
+      "dtype": "float64",
+      "group": "telemetry",
+      "unit": "mA",
+      "desc": "Window standard deviation of auxiliary shunt current."
+    },
+    {
+      "name": "branch1_current_mean_a",
+      "dtype": "float64",
+      "group": "telemetry",
+      "unit": "A",
+      "desc": "Window mean primary branch current from ACS712-30A Hall sensor via ESP32 12-bit ADC."
+    },
+    {
+      "name": "branch1_current_std_a",
+      "dtype": "float64",
+      "group": "telemetry",
+      "unit": "A",
+      "desc": "Window standard deviation of primary branch current."
+    },
+    {
+      "name": "branch1_current_max_a",
+      "dtype": "float64",
+      "group": "telemetry",
+      "unit": "A",
+      "desc": "Window maximum primary branch current (37.1212 A corresponds to ADC=4095 rail clip)."
+    },
+    {
+      "name": "branch1_current_rms_a",
+      "dtype": "float64",
+      "group": "telemetry",
+      "unit": "A",
+      "desc": "Window RMS primary branch current."
+    },
+    {
+      "name": "branch1_current_median_a",
+      "dtype": "float64",
+      "group": "telemetry",
+      "unit": "A",
+      "desc": "Window median primary branch current."
+    },
+    {
+      "name": "branch1_current_mad_a",
+      "dtype": "float64",
+      "group": "telemetry",
+      "unit": "A",
+      "desc": "Window median absolute deviation (MAD) of primary branch current."
+    },
+    {
+      "name": "branch1_outlier_frac",
+      "dtype": "float64",
+      "group": "telemetry",
+      "unit": "ratio",
+      "desc": "Fraction of intra-window samples flagged as statistical outliers on branch 1."
+    },
+    {
+      "name": "branch1_sat_frac",
+      "dtype": "float64",
+      "group": "telemetry",
+      "unit": "ratio",
+      "desc": "Fraction of intra-window samples saturated on branch 1."
+    },
+    {
+      "name": "branch1_adc_mean",
+      "dtype": "float64",
+      "group": "telemetry",
+      "unit": "counts",
+      "desc": "Mean raw 12-bit ESP32 ADC count (0..4095) for branch 1 (I = 0.0183150179 * ADC - 37.8787869167)."
+    },
+    {
+      "name": "branch2_current_mean_a",
+      "dtype": "float64",
+      "group": "telemetry",
+      "unit": "A",
+      "desc": "Window mean secondary branch current from second ACS712-30A Hall sensor."
+    },
+    {
+      "name": "branch2_current_std_a",
+      "dtype": "float64",
+      "group": "telemetry",
+      "unit": "A",
+      "desc": "Window standard deviation of secondary branch current."
+    },
+    {
+      "name": "branch_current_ratio",
+      "dtype": "float64",
+      "group": "telemetry",
+      "unit": "ratio",
+      "desc": "Ratio of secondary to primary branch mean current (branch2_current_mean_a / branch1_current_mean_a)."
+    },
+    {
+      "name": "temp_mean_c",
+      "dtype": "float64",
+      "group": "telemetry",
+      "unit": "degC",
+      "desc": "Window mean under-hood analog thermal sensor temperature."
+    },
+    {
+      "name": "temp_max_c",
+      "dtype": "float64",
+      "group": "telemetry",
+      "unit": "degC",
+      "desc": "Window maximum under-hood thermal sensor temperature (86.7293 degC indicates sensor clamp/spike)."
+    },
+    {
+      "name": "temp_slope_c_per_s",
+      "dtype": "float64",
+      "group": "telemetry",
+      "unit": "degC/s",
+      "desc": "Linear thermal rate of change within the 4.0 s window."
+    },
+    {
+      "name": "didt_peak_a_per_s",
+      "dtype": "float64",
+      "group": "telemetry",
+      "unit": "A/s",
+      "desc": "Peak intra-window current slew rate (di/dt), quantized at 0.091575 A/s."
+    },
+    {
+      "name": "didt_std_a_per_s",
+      "dtype": "float64",
+      "group": "telemetry",
+      "unit": "A/s",
+      "desc": "Standard deviation of intra-window current slew rate (di/dt)."
+    },
+    {
+      "name": "load_impedance_median_ohm",
+      "dtype": "float64",
+      "group": "telemetry",
+      "unit": "ohm",
+      "desc": "Median apparent bus load impedance (V_bus / I_branch1); NaN on packet_dropout rows."
+    },
+    {
+      "name": "sample_dropout_frac",
+      "dtype": "float64",
+      "group": "telemetry",
+      "unit": "ratio",
+      "desc": "Fraction of dropped intra-window samples within the 4.0 s buffer."
+    },
+    {
+      "name": "shunt_power_mean_w",
+      "dtype": "float64",
+      "group": "telemetry",
+      "unit": "W",
+      "desc": "Mean auxiliary shunt electrical power (V_bus * I_shunt) computed intra-window."
+    },
+    {
+      "name": "v_sag_depth_v",
+      "dtype": "float64",
+      "group": "derived",
+      "unit": "V",
+      "desc": "Transient voltage sag depth: v_bus_mean_v - v_bus_min_v."
+    },
+    {
+      "name": "v_ripple_span_v",
+      "dtype": "float64",
+      "group": "derived",
+      "unit": "V",
+      "desc": "Peak-to-peak intra-window voltage span: v_bus_max_v - v_bus_min_v."
+    },
+    {
+      "name": "branch1_crest_factor",
+      "dtype": "float64",
+      "group": "derived",
+      "unit": "ratio",
+      "desc": "Branch 1 current crest factor: branch1_current_max_a / branch1_current_rms_a."
+    },
+    {
+      "name": "bus_regime",
+      "dtype": "string",
+      "group": "derived",
+      "unit": "-",
+      "desc": "Operating regime: regulated_alternator_charge, battery_or_marginal_charge, heavy_load_sag, sensor_voltage_glitch, or packet_dropout."
+    },
+    {
+      "name": "is_packet_dropout",
+      "dtype": "int8",
+      "group": "fault_flag",
+      "unit": "0/1",
+      "desc": "1 when full telemetry window packet failed (all 26 telemetry channels NaN; 1,080 rows)."
+    },
+    {
+      "name": "is_i2c_ov_spike",
+      "dtype": "int8",
+      "group": "fault_flag",
+      "unit": "0/1",
+      "desc": "1 when INA219 recorded a 0xFFFF register spike (v_bus_max_v >= 32.76 V; 1,670 rows)."
+    },
+    {
+      "name": "is_i2c_uv_zero",
+      "dtype": "int8",
+      "group": "fault_flag",
+      "unit": "0/1",
+      "desc": "1 when INA219 recorded a zero-voltage glitch/brownout (v_bus_min_v == 0.0 V; 1,843 rows)."
+    },
+    {
+      "name": "is_adc_clipped",
+      "dtype": "int8",
+      "group": "fault_flag",
+      "unit": "0/1",
+      "desc": "1 when ESP32 12-bit ADC hit 4095 ceiling (branch1_current_max_a >= 37.12 A; 3,470 rows)."
+    },
+    {
+      "name": "is_temp_spike",
+      "dtype": "int8",
+      "group": "fault_flag",
+      "unit": "0/1",
+      "desc": "1 when thermal channel hit clamp/spike ceiling (temp_max_c >= 86.72 degC; 1,518 rows)."
+    },
+    {
+      "name": "has_sensor_fault",
+      "dtype": "int8",
+      "group": "fault_flag",
+      "unit": "0/1",
+      "desc": "1 if any of the 5 hardware fault/glitch flags is active (9,411 rows); 0 for pure glitch-free rows (134,589 rows)."
+    },
+    {
+      "name": "is_deoverlapped_anchor",
+      "dtype": "int8",
+      "group": "indexing",
+      "unit": "0/1",
+      "desc": "1 on the midpoint snapshot of each valid continuous episode (18,858 rows) to filter out sliding-window overlap."
+    }
+  ]
+}
