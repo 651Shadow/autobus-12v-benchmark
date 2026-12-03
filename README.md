@@ -21,6 +21,10 @@ This repository hosts the **free 1,000-row `test`-split preview** (`935` clean +
 
 ## Why Episode-Grouped Splits Matter (Verified Baseline Result)
 
+![Hardware Clamp Boundaries and Sliding-Window Leakage](assets/leakage_and_faults_chart.png)
+
+*Full technical write-up: [What Actually Breaks on a Live 12V Automotive Bus](articles/hardware-fault-forensics.md)*
+
 Because `4.0 s` windows stepped at `0.10 s` overlap by `97.5%`, random `train_test_split` severely inflates validation metrics. Running `HistGradientBoostingClassifier` on secondary telemetry features (excluding direct threshold columns) in our [public Kaggle starter notebook](https://www.kaggle.com/code/shadow651/autobus-12v-hardware-fault-eda-baseline):
 
 - **Episode-Grouped 5-Fold CV (`GroupKFold` on `episode_id`, leakage-free):** `F1 = 0.8660`, `ROC-AUC = 0.9474`
