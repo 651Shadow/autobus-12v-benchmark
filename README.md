@@ -1,10 +1,13 @@
 # AutoBus-12V: Real-World 12V Automotive DC Bus & IoT Sensor Fault Benchmark (1k Preview)
 
+> **Skip 2–3 weeks of wiring an ESP32 + INA219 + dual ACS712 under a hood and hand-labeling 9,411 hardware faults.**  
+> **100+ sample downloads** · **`10.0/10` Kaggle Usability** · [**Get Full 144k Release on Gumroad (`$39` / `$179` / `$499`) →**](https://651shadow.gumroad.com/l/autobus-12v)
+
 ![AutoBus-12V Hardware Fault Benchmark](assets/cover_1280x720.png)
 
-**Publisher:** AutoBus Data | **Kaggle Usability:** `10.0 / 10` | **Starter Notebook:** [Hardware Fault EDA & Leakage-Free Baseline](https://www.kaggle.com/code/shadow651/autobus-12v-hardware-fault-eda-baseline)
+**Publisher:** AutoBus Data | **Traction:** `100+ sample downloads` | **Kaggle Usability:** `10.0 / 10` | **Starter Notebook:** [Hardware Fault EDA & Leakage-Free Baseline](https://www.kaggle.com/code/shadow651/autobus-12v-hardware-fault-eda-baseline)
 
-This repository hosts the **free 1,000-row `test`-split preview** (`935` clean + `65` labeled hardware sensor faults). Need all **144,000 windows** across `train` / `val` / `test` for real model training or commercial QA?
+This repository hosts the **free 1,000-row `test`-split preview** (`935` clean + `65` labeled hardware sensor faults). Need all **144,000 windows** across `train` / `val` / `test` for real model training or commercial QA? [**Buy the Full 144k Benchmark on Gumroad**](https://651shadow.gumroad.com/l/autobus-12v).
 
 | Feature | Free 1k Preview (This Repo) | Full 144k Commercial Benchmark |
 | :--- | :--- | :--- |
@@ -13,7 +16,7 @@ This repository hosts the **free 1,000-row `test`-split preview** (`935` clean +
 | **Labeled Hardware Faults (`5` modes)** | `65` rows (`>=10` per mode) | **`9,411`** rows (`3,470` ADC clip, `1,843` UV zero, `1,670` `0xFFFF` spike, `1,518` temp clamp, `1,080` dropout) |
 | **Leakage-Free Reconstructed Episodes** | `625` partial episodes | **`18,858`** continuous episodes + `1,080` dropout events (`is_deoverlapped_anchor`) |
 | **Formats & Tooling** | Parquet + CSV | ZSTD-19 Parquet + UTF-8 CSV + `quickstart.py` + Commercial License |
-| **Get It Here** | Included in sample/ + [Hugging Face](https://huggingface.co/datasets/651shadow/autobus-12v-sensor-fault-sample) | [**Gumroad (`$39` / `$179` / `$499`)**](https://651shadow.gumroad.com/l/autobus-12v?utm_source=github) · [**Payhip (`$39` / `$179` / `$499`)**](https://payhip.com/b/FIOwR) |
+| **Get It Here** | Included in sample/ + [Hugging Face](https://huggingface.co/datasets/651shadow/autobus-12v-sensor-fault-sample) | [**Buy on Gumroad (`$39` / `$179` / `$499`)**](https://651shadow.gumroad.com/l/autobus-12v) |
 
 *Evaluation sample ZIP also mirrored on [Kaggle (`10.0/10` Usability)](https://www.kaggle.com/datasets/shadow651/autobus-12v-automotive-bus-and-sensor-fault-1k) and [Payhip (`$0`)](https://payhip.com/b/Yex7T).*
 
