@@ -64,4 +64,4 @@ print(df.shape, df["has_sensor_fault"].value_counts().to_dict())
 - **Free 1k Sample & Starter Repo (GitHub):** https://github.com/651Shadow/autobus-12v-benchmark
 - **Free 1k Sample (Hugging Face):** https://huggingface.co/datasets/651shadow/autobus-12v-sensor-fault-sample
 - **Public EDA & Leakage Baseline Notebook (Kaggle, `10.0/10` Usability):** https://www.kaggle.com/code/shadow651/autobus-12v-hardware-fault-eda-baseline
-- **Full 144,000-Window Release (Gumroad / Payhip):** https://651shadow.gumroad.com/l/autobus-12v?utm_source=article | https://payhip.com/b/FIOwR
+- **Full 144,000-Window Release (Gumroad):** https://651shadow.gumroad.com/l/autobus-12v?utm_source=github_article
