@@ -3,7 +3,10 @@
 **Publisher:** AutoBus Data  
 **Version:** 1.0.0  
 **Format:** Modular Apache Parquet (`ZSTD-19`) & UTF-8 CSV  
-**Total Windows:** 144,000 (`4.0 s` windows, `0.10 s` sliding stride) across 18,858 reconstructed electrical trajectory episodes (+ 1,080 isolated packet-dropout events)
+**Total Windows:** 144,000 (`4.0 s` windows, `0.10 s` sliding stride) across 18,858 reconstructed electrical trajectory episodes (+ 1,080 isolated packet-dropout events)  
+**Full 144k Commercial Release (`$39` Personal / `$179` Team / `$499` Enterprise — Instant VAT Invoice + 14-Day Schema-Fit Guarantee):** https://651shadow.gumroad.com/l/autobus-12v?utm_source=datacard  
+**1-Page B2B Procurement Datasheet (PDF):** https://github.com/651Shadow/autobus-12v-benchmark/blob/main/docs/AutoBus-12V_B2B_Datasheet.pdf  
+**Sliding-Window Leakage Auditor CLI:** https://github.com/651Shadow/autobus-12v-benchmark/blob/main/scripts/check_window_leakage.py
 
 ---
 
