@@ -1,5 +1,7 @@
 # AutoBus-12V: Real-World 12V Automotive DC Bus & IoT Sensor Fault Benchmark (1k Preview)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24971218.svg)](https://doi.org/10.5281/zenodo.24971218)
+
 ![AutoBus-12V Hardware Fault Benchmark](assets/cover_1280x720.png)
 
 **Publisher:** AutoBus Data | **Adoption:** `160+` sample downloads (`142+` Hugging Face, `19+` Kaggle) | **Kaggle Usability:** `10.0 / 10` | **Interactive Schema.org Portal:** [Datasheet & 41-Col Explorer](https://651shadow.github.io/autobus-12v-benchmark/)

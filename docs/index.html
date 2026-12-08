@@ -27,7 +27,10 @@
   ],
   "description": "Real-world 12V automotive electrical bus and microcontroller sensor fault telemetry captured over ~4.0 hours on a live 1.6L 4-cylinder sedan using an ESP32 (12-bit 3.3 V ADC), INA219 I2C bus monitor (4 mV LSB), dual ACS712-30A Hall current sensors (66 mV/A, 1.5x divider), and an under-hood analog thermal probe. Full benchmark contains 144,000 windows x 41 columns across 18,858 leakage-free episode_id splits with 5 labeled hardware fault modes (9,411 fault rows) and 134,589 zero-NaN clean baseline rows. Free 1,000-row evaluation sample available openly.",
   "url": "https://651shadow.github.io/autobus-12v-benchmark/",
+  "identifier": "https://doi.org/10.5281/zenodo.24971218",
   "sameAs": [
+    "https://doi.org/10.5281/zenodo.24971218",
+    "https://zenodo.org/records/24971218",
     "https://github.com/651Shadow/autobus-12v-benchmark",
     "https://huggingface.co/datasets/651shadow/autobus-12v-sensor-fault-sample",
     "https://www.kaggle.com/datasets/shadow651/autobus-12v-automotive-bus-and-sensor-fault-1k",
@@ -676,6 +679,7 @@
             <span><strong>18,858</strong> episode splits</span>
             <span><strong>Kaggle 10.0/10</strong> usability</span>
             <span><strong>160+</strong> sample downloads</span>
+            <span><strong>DOI:</strong> <a href="https://doi.org/10.5281/zenodo.24971218" target="_blank" rel="noopener noreferrer">10.5281/zenodo.24971218</a></span>
           </div>
           <h1>AutoBus-12V: Real-World 12V Automotive DC Bus &amp; Microcontroller Sensor Fault Benchmark</h1>
           <p class="hero-sub">
@@ -891,9 +895,11 @@ print(df.shape, df["has_sensor_fault"].value_counts().to_dict())
           <pre id="bib-code" class="mono">@dataset{autobus_12v_2026,
   author       = {AutoBus Data},
   title        = {AutoBus-12V: Real-World 12V Automotive DC Bus and Microcontroller Sensor Fault Telemetry Benchmark},
+  publisher    = {Zenodo},
   year         = {2026},
   version      = {1.0.0},
-  url          = {https://651shadow.github.io/autobus-12v-benchmark/}
+  doi          = {10.5281/zenodo.24971218},
+  url          = {https://doi.org/10.5281/zenodo.24971218}
 }</pre>
         </div>
       </div>
@@ -905,6 +911,7 @@ print(df.shape, df["has_sensor_fault"].value_counts().to_dict())
       <span>AutoBus Data | AutoBus-12V v1.0.0</span>
       <span>
         <a href="https://github.com/651Shadow/autobus-12v-benchmark" target="_blank" rel="noopener noreferrer">GitHub</a> |
+        <a href="https://doi.org/10.5281/zenodo.24971218" target="_blank" rel="noopener noreferrer">Zenodo DOI</a> |
         <a href="https://github.com/651Shadow/autobus-12v-benchmark/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer">Release v1.0.0</a> |
         <a href="https://huggingface.co/datasets/651shadow/autobus-12v-sensor-fault-sample" target="_blank" rel="noopener noreferrer">Hugging Face</a> |
         <a href="https://www.kaggle.com/datasets/shadow651/autobus-12v-automotive-bus-and-sensor-fault-1k" target="_blank" rel="noopener noreferrer">Kaggle</a> |
