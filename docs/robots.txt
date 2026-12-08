@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://651shadow.github.io/autobus-12v-benchmark/sitemap.xml

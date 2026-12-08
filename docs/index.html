@@ -1,0 +1,973 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AutoBus-12V | Real-World 12V Automotive Bus &amp; Sensor Fault Dataset Benchmark</title>
+  <meta name="description" content="144,000 real 4.0 s windows x 41 columns of live 12V automotive electrical bus telemetry (ESP32, INA219, ACS712-30A) with 5 labeled hardware faults, 18,858 leakage-free episode splits, and a free 1,000-row sample." />
+  <link rel="canonical" href="https://651shadow.github.io/autobus-12v-benchmark/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="AutoBus-12V: Real-World 12V Automotive DC Bus &amp; Sensor Fault Benchmark" />
+  <meta property="og:description" content="144,000 windows x 41 columns, 5 microcontroller fault modes, +7.67 F1 sliding-window leakage proof, free 1k sample, and commercial licensing." />
+  <meta property="og:url" content="https://651shadow.github.io/autobus-12v-benchmark/" />
+  <meta property="og:image" content="https://raw.githubusercontent.com/651Shadow/autobus-12v-benchmark/main/assets/cover_1280x720.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="AutoBus-12V: 12V Automotive Bus &amp; Sensor Fault Benchmark" />
+  <meta name="twitter:description" content="Skip 3 weeks of wiring ESP32 + INA219 + ACS712 under a hood. 144k real windows, 18,858 episode splits, 1k free preview." />
+  <meta name="twitter:image" content="https://raw.githubusercontent.com/651Shadow/autobus-12v-benchmark/main/assets/cover_1280x720.png" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org/",
+  "@type": "Dataset",
+  "name": "AutoBus-12V: Real-World 12V Automotive DC Bus & Microcontroller Sensor Fault Telemetry Benchmark",
+  "alternateName": [
+    "AutoBus-12V",
+    "AutoBus-12V 1k Sample",
+    "AutoBus-12V 144k Benchmark"
+  ],
+  "description": "Real-world 12V automotive electrical bus and microcontroller sensor fault telemetry captured over ~4.0 hours on a live 1.6L 4-cylinder sedan using an ESP32 (12-bit 3.3 V ADC), INA219 I2C bus monitor (4 mV LSB), dual ACS712-30A Hall current sensors (66 mV/A, 1.5x divider), and an under-hood analog thermal probe. Full benchmark contains 144,000 windows x 41 columns across 18,858 leakage-free episode_id splits with 5 labeled hardware fault modes (9,411 fault rows) and 134,589 zero-NaN clean baseline rows. Free 1,000-row evaluation sample available openly.",
+  "url": "https://651shadow.github.io/autobus-12v-benchmark/",
+  "sameAs": [
+    "https://github.com/651Shadow/autobus-12v-benchmark",
+    "https://huggingface.co/datasets/651shadow/autobus-12v-sensor-fault-sample",
+    "https://www.kaggle.com/datasets/shadow651/autobus-12v-automotive-bus-and-sensor-fault-1k",
+    "https://651shadow.gumroad.com/l/autobus-12v?utm_source=gh_pages"
+  ],
+  "version": "1.0.0",
+  "datePublished": "2026-11-27",
+  "dateModified": "2026-12-08",
+  "isAccessibleForFree": true,
+  "license": "https://github.com/651Shadow/autobus-12v-benchmark/blob/main/sample/SAMPLE_LICENSE.txt",
+  "creator": {
+    "@type": "Organization",
+    "name": "AutoBus Data",
+    "url": "https://github.com/651Shadow/autobus-12v-benchmark"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "AutoBus Data",
+    "url": "https://651shadow.github.io/autobus-12v-benchmark/"
+  },
+  "keywords": [
+    "automotive telemetry",
+    "12V DC bus",
+    "sensor fault detection",
+    "anomaly detection",
+    "ESP32",
+    "INA219",
+    "ACS712",
+    "TinyML",
+    "sliding-window leakage",
+    "time series benchmark",
+    "parquet"
+  ],
+  "measurementTechnique": "Live 4.0-second sliding windows at 0.10-second stride captured via ESP32 12-bit 3.3 V ADC, INA219 I2C high-side bus monitor (4 mV LSB), dual ACS712-30A Hall sensors (66 mV/A, 1.5x gain), and analog under-hood thermistor channel; grouped strictly by episode_id.",
+  "variableMeasured": [
+    {
+      "@type": "PropertyValue",
+      "name": "window_id",
+      "description": "Deterministic window identifier W000001..W144000 sorted by episode_id and step_in_episode.",
+      "unitText": "-"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "episode_id",
+      "description": "Reconstructed continuous trajectory segment ID (EP_00001..EP_18858 valid, EP_18859..EP_19938 isolated packet dropouts).",
+      "unitText": "-"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "step_in_episode",
+      "description": "0-based chronological step index within each reconstructed episode (~0.10 s sliding-window stride).",
+      "unitText": "step"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "split",
+      "description": "Zero-leakage episode-grouped partition: train (80%), val (10%), or test (10%).",
+      "unitText": "-"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "v_bus_mean_v",
+      "description": "Window mean 12V DC bus voltage measured by INA219 high-side sensor (4 mV LSB).",
+      "unitText": "V"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "v_bus_std_v",
+      "description": "Window standard deviation of 12V DC bus voltage.",
+      "unitText": "V"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "v_bus_min_v",
+      "description": "Window minimum 12V DC bus voltage (0.0 V indicates I2C zero-read brownout/glitch).",
+      "unitText": "V"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "v_bus_max_v",
+      "description": "Window maximum 12V DC bus voltage (32.764 V indicates INA219 0xFFFF register spike).",
+      "unitText": "V"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "shunt_current_mean_ma",
+      "description": "Window mean auxiliary shunt current from INA219.",
+      "unitText": "mA"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "shunt_current_std_ma",
+      "description": "Window standard deviation of auxiliary shunt current.",
+      "unitText": "mA"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "branch1_current_mean_a",
+      "description": "Window mean primary branch current from ACS712-30A Hall sensor via ESP32 12-bit ADC.",
+      "unitText": "A"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "branch1_current_std_a",
+      "description": "Window standard deviation of primary branch current.",
+      "unitText": "A"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "branch1_current_max_a",
+      "description": "Window maximum primary branch current (37.1212 A corresponds to ADC=4095 rail clip).",
+      "unitText": "A"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "branch1_current_rms_a",
+      "description": "Window RMS primary branch current.",
+      "unitText": "A"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "branch1_current_median_a",
+      "description": "Window median primary branch current.",
+      "unitText": "A"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "branch1_current_mad_a",
+      "description": "Window median absolute deviation (MAD) of primary branch current.",
+      "unitText": "A"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "branch1_outlier_frac",
+      "description": "Fraction of intra-window samples flagged as statistical outliers on branch 1.",
+      "unitText": "ratio"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "branch1_sat_frac",
+      "description": "Fraction of intra-window samples saturated on branch 1.",
+      "unitText": "ratio"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "branch1_adc_mean",
+      "description": "Mean raw 12-bit ESP32 ADC count (0..4095) for branch 1 (I = 0.0183150179 * ADC - 37.8787869167).",
+      "unitText": "counts"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "branch2_current_mean_a",
+      "description": "Window mean secondary branch current from second ACS712-30A Hall sensor.",
+      "unitText": "A"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "branch2_current_std_a",
+      "description": "Window standard deviation of secondary branch current.",
+      "unitText": "A"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "branch_current_ratio",
+      "description": "Ratio of secondary to primary branch mean current (branch2_current_mean_a / branch1_current_mean_a).",
+      "unitText": "ratio"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "temp_mean_c",
+      "description": "Window mean under-hood analog thermal sensor temperature.",
+      "unitText": "degC"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "temp_max_c",
+      "description": "Window maximum under-hood thermal sensor temperature (86.7293 degC indicates sensor clamp/spike).",
+      "unitText": "degC"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "temp_slope_c_per_s",
+      "description": "Linear thermal rate of change within the 4.0 s window.",
+      "unitText": "degC/s"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "didt_peak_a_per_s",
+      "description": "Peak intra-window current slew rate (di/dt), quantized at 0.091575 A/s.",
+      "unitText": "A/s"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "didt_std_a_per_s",
+      "description": "Standard deviation of intra-window current slew rate (di/dt).",
+      "unitText": "A/s"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "load_impedance_median_ohm",
+      "description": "Median apparent bus load impedance (V_bus / I_branch1); NaN on packet_dropout rows.",
+      "unitText": "ohm"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "sample_dropout_frac",
+      "description": "Fraction of dropped intra-window samples within the 4.0 s buffer.",
+      "unitText": "ratio"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "shunt_power_mean_w",
+      "description": "Mean auxiliary shunt electrical power (V_bus * I_shunt) computed intra-window.",
+      "unitText": "W"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "v_sag_depth_v",
+      "description": "Transient voltage sag depth: v_bus_mean_v - v_bus_min_v.",
+      "unitText": "V"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "v_ripple_span_v",
+      "description": "Peak-to-peak intra-window voltage span: v_bus_max_v - v_bus_min_v.",
+      "unitText": "V"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "branch1_crest_factor",
+      "description": "Branch 1 current crest factor: branch1_current_max_a / branch1_current_rms_a.",
+      "unitText": "ratio"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "bus_regime",
+      "description": "Operating regime: regulated_alternator_charge, battery_or_marginal_charge, heavy_load_sag, sensor_voltage_glitch, or packet_dropout.",
+      "unitText": "-"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "is_packet_dropout",
+      "description": "1 when full telemetry window packet failed (all 26 telemetry channels NaN; 1,080 rows).",
+      "unitText": "0/1"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "is_i2c_ov_spike",
+      "description": "1 when INA219 recorded a 0xFFFF register spike (v_bus_max_v >= 32.76 V; 1,670 rows).",
+      "unitText": "0/1"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "is_i2c_uv_zero",
+      "description": "1 when INA219 recorded a zero-voltage glitch/brownout (v_bus_min_v == 0.0 V; 1,843 rows).",
+      "unitText": "0/1"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "is_adc_clipped",
+      "description": "1 when ESP32 12-bit ADC hit 4095 ceiling (branch1_current_max_a >= 37.12 A; 3,470 rows).",
+      "unitText": "0/1"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "is_temp_spike",
+      "description": "1 when thermal channel hit clamp/spike ceiling (temp_max_c >= 86.72 degC; 1,518 rows).",
+      "unitText": "0/1"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "has_sensor_fault",
+      "description": "1 if any of the 5 hardware fault/glitch flags is active (9,411 rows); 0 for pure glitch-free rows (134,589 rows).",
+      "unitText": "0/1"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "is_deoverlapped_anchor",
+      "description": "1 on the midpoint snapshot of each valid continuous episode (18,858 rows) to filter out sliding-window overlap.",
+      "unitText": "0/1"
+    }
+  ],
+  "distribution": [
+    {
+      "@type": "DataDownload",
+      "name": "AutoBus-12V 1,000-Row Evaluation Sample (ZSTD Parquet)",
+      "encodingFormat": "application/vnd.apache.parquet",
+      "contentUrl": "https://huggingface.co/datasets/651shadow/autobus-12v-sensor-fault-sample/resolve/main/autobus_12v_sample_1000.parquet"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "AutoBus-12V 1,000-Row Evaluation Sample (UTF-8 CSV)",
+      "encodingFormat": "text/csv",
+      "contentUrl": "https://huggingface.co/datasets/651shadow/autobus-12v-sensor-fault-sample/resolve/main/autobus_12v_sample_1000.csv"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "AutoBus-12V 1-Page B2B Technical & Procurement Datasheet (PDF)",
+      "encodingFormat": "application/pdf",
+      "contentUrl": "https://651shadow.github.io/autobus-12v-benchmark/AutoBus-12V_B2B_Datasheet.pdf"
+    }
+  ]
+}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --surface-alt: #eef1f5;
+      --surface-code: #0f172a;
+      --ink: #0f172a;
+      --ink-muted: #475569;
+      --ink-subtle: #64748b;
+      --border: #d5dce6;
+      --border-strong: #94a3b8;
+      --accent: #b45309;
+      --accent-hover: #92400e;
+      --accent-ink: #ffffff;
+      --accent-tint: #fef3c7;
+      --accent-tint-ink: #78350f;
+      --signal-ok: #0f766e;
+      --signal-ok-bg: #ccfbf1;
+      --signal-warn: #b91c1c;
+      --signal-warn-bg: #fee2e2;
+      --focus-ring: #0369a1;
+      --radius: 6px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0b0f17;
+        --surface: #121826;
+        --surface-alt: #1a2234;
+        --surface-code: #070a10;
+        --ink: #f1f5f9;
+        --ink-muted: #cbd5e1;
+        --ink-subtle: #94a3b8;
+        --border: #263248;
+        --border-strong: #475569;
+        --accent: #d97706;
+        --accent-hover: #f59e0b;
+        --accent-ink: #0b0f17;
+        --accent-tint: #451a03;
+        --accent-tint-ink: #fde68a;
+        --signal-ok: #2dd4bf;
+        --signal-ok-bg: #134e4a;
+        --signal-warn: #fca5a5;
+        --signal-warn-bg: #7f1d1d;
+        --focus-ring: #38bdf8;
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #0b0f17;
+      --surface: #121826;
+      --surface-alt: #1a2234;
+      --surface-code: #070a10;
+      --ink: #f1f5f9;
+      --ink-muted: #cbd5e1;
+      --ink-subtle: #94a3b8;
+      --border: #263248;
+      --border-strong: #475569;
+      --accent: #d97706;
+      --accent-hover: #f59e0b;
+      --accent-ink: #0b0f17;
+      --accent-tint: #451a03;
+      --accent-tint-ink: #fde68a;
+      --signal-ok: #2dd4bf;
+      --signal-ok-bg: #134e4a;
+      --signal-warn: #fca5a5;
+      --signal-warn-bg: #7f1d1d;
+      --focus-ring: #38bdf8;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+    .mono {
+      font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+    a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+    a:hover { color: var(--accent-hover); }
+    :focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+    .container { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 58px;
+      padding: 8px 0;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 15px;
+    }
+    .nav-links { display: none; gap: 18px; font-size: 14px; }
+    .nav-links a { color: var(--ink-muted); text-decoration: none; font-weight: 500; }
+    .nav-links a:hover { color: var(--ink); }
+    .topbar-actions { display: flex; align-items: center; gap: 10px; }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      border: 1px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 10px 16px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); color: var(--accent-ink); }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 9px 14px;
+      font-size: 14px;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .btn-secondary:hover { border-color: var(--border-strong); color: var(--ink); }
+
+    .theme-btn {
+      background: var(--surface-alt);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 7px 11px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .hero { padding: 36px 0 42px; border-bottom: 1px solid var(--border); }
+    .hero-grid { display: grid; grid-template-columns: 1fr; gap: 28px; align-items: start; }
+    .spec-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+    .spec-strip strong { color: var(--ink); }
+    h1 {
+      margin: 0 0 14px;
+      font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+      line-height: 1.16;
+      letter-spacing: -0.02em;
+    }
+    .hero-sub { margin: 0 0 20px; color: var(--ink-muted); font-size: 16.5px; max-width: 64ch; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
+
+    .proof-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+    .proof-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .proof-head h2 { margin: 0; font-size: 15px; font-weight: 600; }
+    .proof-delta {
+      font-size: 12.5px;
+      font-weight: 600;
+      background: var(--accent-tint);
+      color: var(--accent-tint-ink);
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+    .bar-row { margin-bottom: 10px; }
+    .bar-row-head { display: flex; justify-content: space-between; gap: 12px; font-size: 13.5px; margin-bottom: 4px; }
+    .bar-track { height: 10px; background: var(--surface-alt); border: 1px solid var(--border); border-radius: 3px; overflow: hidden; }
+    .bar-leaky { height: 100%; width: 94.27%; background: var(--signal-warn); }
+    .bar-clean { height: 100%; width: 86.60%; background: var(--signal-ok); }
+    .proof-foot { margin: 12px 0 0; font-size: 13px; color: var(--ink-muted); }
+
+    .tier-panel {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+    .tier-panel h2 { margin: 0 0 6px; font-size: 17px; }
+    .tier-sub { margin: 0 0 14px; font-size: 13.5px; color: var(--ink-muted); }
+    .tier-cards { display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; }
+    .tier-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      text-decoration: none;
+      color: var(--ink);
+      background: var(--bg);
+    }
+    .tier-link:hover { border-color: var(--accent); color: var(--ink); }
+    .tier-link.featured { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: var(--surface); }
+    .tier-link-title { display: block; font-weight: 600; font-size: 14.5px; }
+    .tier-link-desc { display: block; font-size: 12.5px; color: var(--ink-muted); }
+    .tier-link-price { font-weight: 700; font-size: 17px; color: var(--accent); flex-shrink: 0; }
+    .trust-note { font-size: 12.5px; color: var(--ink-subtle); border-top: 1px solid var(--border); padding-top: 12px; }
+
+    section.band { padding: 42px 0; border-bottom: 1px solid var(--border); }
+    section.band-alt { background: var(--surface); }
+    .section-head { margin-bottom: 22px; max-width: 72ch; }
+    .section-head h2 { margin: 0 0 8px; font-size: clamp(1.25rem, 2.2vw, 1.65rem); }
+    .section-head p { margin: 0; color: var(--ink-muted); font-size: 15px; }
+
+    .media-pair { display: grid; grid-template-columns: 1fr; gap: 18px; margin-bottom: 22px; }
+    figure.asset-card { margin: 0; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+    figure.asset-card img { display: block; width: 100%; height: auto; }
+    figure.asset-card figcaption { padding: 10px 14px; font-size: 13px; color: var(--ink-muted); border-top: 1px solid var(--border); }
+
+    .fault-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    .fault-item { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; }
+    .fault-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 6px; }
+    .fault-code { font-size: 14px; font-weight: 600; }
+    .fault-count { font-size: 13px; font-weight: 600; color: var(--accent); }
+    .fault-item p { margin: 0; font-size: 13.5px; color: var(--ink-muted); }
+
+    .schema-controls { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+    .filter-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+    .filter-tab {
+      background: var(--surface);
+      color: var(--ink-muted);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 7px 12px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .filter-tab[aria-selected="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+    .search-input {
+      width: 100%;
+      max-width: 280px;
+      padding: 8px 12px;
+      font-size: 14px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      color: var(--ink);
+    }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+    .schema-scroll { max-height: 410px; overflow-y: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; text-align: left; }
+    th, td { padding: 10px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { background: var(--surface-alt); font-size: 13px; font-weight: 600; white-space: nowrap; }
+    .schema-scroll thead th { position: sticky; top: 0; z-index: 2; }
+    .tag { display: inline-block; padding: 2px 7px; font-size: 11.5px; border-radius: 3px; font-family: "IBM Plex Mono", monospace; background: var(--surface-alt); color: var(--ink-muted); }
+    .tag-fault_flag { background: var(--signal-warn-bg); color: var(--signal-warn); }
+    .tag-indexing { background: var(--signal-ok-bg); color: var(--signal-ok); }
+
+    .code-panel { margin-top: 20px; background: var(--surface-code); color: #e2e8f0; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+    .code-head { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; border-bottom: 1px solid #1e293b; font-size: 13px; color: #cbd5e1; }
+    .copy-btn { background: #1e293b; color: #f8fafc; border: 1px solid #334155; border-radius: 4px; padding: 4px 10px; font-size: 12px; cursor: pointer; }
+    pre { margin: 0; padding: 14px; overflow-x: auto; font-size: 13px; line-height: 1.5; }
+
+    footer { padding: 28px 0 38px; font-size: 13px; color: var(--ink-subtle); }
+    .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+
+    @media (min-width: 768px) {
+      .nav-links { display: flex; }
+      .media-pair { grid-template-columns: 1.15fr 1fr; }
+      .fault-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (min-width: 1024px) {
+      .hero-grid { grid-template-columns: 1.18fr 0.82fr; gap: 34px; }
+      .fault-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#top">AutoBus Data</a>
+      <nav class="nav-links" aria-label="Section links">
+        <a href="#forensics">Fault Forensics</a>
+        <a href="#schema">41-Column Schema</a>
+        <a href="#quickstart">Quickstart &amp; Cite</a>
+        <a href="https://github.com/651Shadow/autobus-12v-benchmark" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://huggingface.co/datasets/651shadow/autobus-12v-sensor-fault-sample" target="_blank" rel="noopener noreferrer">Hugging Face</a>
+      </nav>
+      <div class="topbar-actions">
+        <button type="button" id="theme-toggle" class="theme-btn" aria-label="Switch color theme">Dark mode</button>
+        <a class="btn-primary" href="https://651shadow.gumroad.com/l/autobus-12v?wanted=true&variant=Commercial+Team+License+%28Up+to+10+Seats%29&utm_source=gh_pages" target="_blank" rel="noopener noreferrer">Get 144k Dataset</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="spec-strip mono">
+            <span><strong>144,000 x 41</strong> windows</span>
+            <span><strong>18,858</strong> episode splits</span>
+            <span><strong>Kaggle 10.0/10</strong> usability</span>
+            <span><strong>160+</strong> sample downloads</span>
+          </div>
+          <h1>AutoBus-12V: Real-World 12V Automotive DC Bus &amp; Microcontroller Sensor Fault Benchmark</h1>
+          <p class="hero-sub">
+            4.0 hours of live 12V sedan electrical bus telemetry (ESP32 12-bit 3.3 V ADC, INA219 4 mV I2C monitor, dual ACS712-30A Hall sensors, analog thermal probe) windowed at 4.0 s / 0.10 s stride and grouped into 18,858 leakage-free episodes.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn-secondary" href="https://huggingface.co/datasets/651shadow/autobus-12v-sensor-fault-sample" target="_blank" rel="noopener noreferrer">Free 1k Sample (Hugging Face)</a>
+            <a class="btn-secondary" href="./AutoBus-12V_B2B_Datasheet.pdf" download>Download 1-Page B2B Datasheet (PDF)</a>
+            <a class="btn-secondary" href="https://www.kaggle.com/code/shadow651/autobus-12v-sliding-window-leakage-auditor-7-67" target="_blank" rel="noopener noreferrer">Kaggle Leakage Auditor Notebook</a>
+          </div>
+
+          <div class="proof-box">
+            <div class="proof-head">
+              <h2>Verified Sliding-Window Leakage Proof (HistGradientBoostingClassifier)</h2>
+              <span class="proof-delta mono">+7.67 F1 overlap bias</span>
+            </div>
+            <div class="bar-row">
+              <div class="bar-row-head">
+                <span>Random <code class="mono">StratifiedKFold</code> (leaky 97.5% window overlap)</span>
+                <strong class="mono">F1 = 0.9427 | ROC-AUC 0.9673</strong>
+              </div>
+              <div class="bar-track"><div class="bar-leaky"></div></div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-row-head">
+                <span>Episode <code class="mono">GroupKFold(episode_id)</code> (leakage-free baseline)</span>
+                <strong class="mono">F1 = 0.8660 | ROC-AUC 0.9474</strong>
+              </div>
+              <div class="bar-track"><div class="bar-clean"></div></div>
+            </div>
+            <p class="proof-foot">
+              Trained strictly on secondary features (direct threshold columns excluded). Full benchmark ships pre-split 80/10/10 by <code class="mono">episode_id</code> plus 18,858 <code class="mono">is_deoverlapped_anchor</code> midpoint rows.
+            </p>
+          </div>
+        </div>
+
+        <aside class="tier-panel" aria-label="Full 144k commercial licensing">
+          <h2>Unlock Full 144,000-Window Release</h2>
+          <p class="tier-sub">One-time purchase, zero royalties. Instant ZSTD-19 Parquet + UTF-8 CSV + <code class="mono">quickstart.py</code>.</p>
+          <div class="tier-cards">
+            <a class="tier-link" href="https://651shadow.gumroad.com/l/autobus-12v?wanted=true&variant=Personal+%26+Academic+License&utm_source=gh_pages" target="_blank" rel="noopener noreferrer">
+              <span>
+                <span class="tier-link-title">Personal &amp; Academic License</span>
+                <span class="tier-link-desc">1 researcher, student, or hobbyist</span>
+              </span>
+              <span class="tier-link-price mono">$39</span>
+            </a>
+            <a class="tier-link featured" href="https://651shadow.gumroad.com/l/autobus-12v?wanted=true&variant=Commercial+Team+License+%28Up+to+10+Seats%29&utm_source=gh_pages" target="_blank" rel="noopener noreferrer">
+              <span>
+                <span class="tier-link-title">Commercial Team (Up to 10 Seats)</span>
+                <span class="tier-link-desc">Commercial firmware, SaaS, and QA deployment</span>
+              </span>
+              <span class="tier-link-price mono">$179</span>
+            </a>
+            <a class="tier-link" href="https://651shadow.gumroad.com/l/autobus-12v?wanted=true&variant=Enterprise+AI+Training+License+%28Unlimited+Org%29&utm_source=gh_pages" target="_blank" rel="noopener noreferrer">
+              <span>
+                <span class="tier-link-title">Enterprise AI (Unlimited Org)</span>
+                <span class="tier-link-desc">Unlimited seats, clusters, and vehicle SKUs</span>
+              </span>
+              <span class="tier-link-price mono">$499</span>
+            </a>
+          </div>
+          <div class="trust-note">
+            <strong>14-Day Schema-Fit Guarantee:</strong> If the full schema or episode splits do not fit your pipeline, reply to your Gumroad receipt within 14 days for a full refund.<br />
+            <strong>Global Checkout:</strong> Visa, Mastercard, Apple Pay, Google Pay via Gumroad (Merchant of Record) with instant PDF VAT invoice. Procurement: <span class="mono">abdelrhman.dado123@gmail.com</span>.
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="forensics" class="band band-alt">
+      <div class="container">
+        <div class="section-head">
+          <h2>Preserved Hardware Quantization &amp; 5 Labeled Fault Modes</h2>
+          <p>Clean baseline (<code class="mono">has_sensor_fault == 0</code>) covers 134,589 zero-NaN windows (9.258 to 14.376 V, mean 13.62 V, 4 mV INA219 steps, transients up to 307.51 A/s di/dt). The remaining 9,411 rows capture 5 deterministic microcontroller faults.</p>
+        </div>
+        <div class="media-pair">
+          <figure class="asset-card">
+            <img src="https://raw.githubusercontent.com/651Shadow/autobus-12v-benchmark/main/assets/leakage_and_faults_chart.png" alt="Hardware clamp boundaries and +7.67 F1 sliding-window leakage chart" loading="lazy" />
+            <figcaption>Hardware saturation ceilings, INA219 quantization, and +7.67 F1 overlap leakage delta.</figcaption>
+          </figure>
+          <figure class="asset-card">
+            <img src="https://raw.githubusercontent.com/651Shadow/autobus-12v-benchmark/main/assets/cover_1280x720.png" alt="AutoBus-12V instrumentation architecture cover" loading="lazy" />
+            <figcaption>ESP32 12-bit ADC + INA219 I2C + dual ACS712-30A Hall current instrumentation.</figcaption>
+          </figure>
+        </div>
+        <div class="fault-grid">
+          <article class="fault-item">
+            <div class="fault-top"><code class="fault-code mono">is_adc_clipped</code><span class="fault-count mono">3,470 rows</span></div>
+            <p>ESP32 12-bit ADC hits <code class="mono">4095</code> saturation ceiling, locking <code class="mono">branch1_current_max_a</code> at <code class="mono">37.1212 A</code>.</p>
+          </article>
+          <article class="fault-item">
+            <div class="fault-top"><code class="fault-code mono">is_i2c_uv_zero</code><span class="fault-count mono">1,843 rows</span></div>
+            <p>INA219 <code class="mono">0x0000</code> zero-read or bus brownout pulling <code class="mono">v_bus_min_v</code> to <code class="mono">0.0 V</code>.</p>
+          </article>
+          <article class="fault-item">
+            <div class="fault-top"><code class="fault-code mono">is_i2c_ov_spike</code><span class="fault-count mono">1,670 rows</span></div>
+            <p>INA219 <code class="mono">0xFFFF</code> I2C register spike scaling <code class="mono">v_bus_max_v</code> to <code class="mono">32.764 V</code>.</p>
+          </article>
+          <article class="fault-item">
+            <div class="fault-top"><code class="fault-code mono">is_temp_spike</code><span class="fault-count mono">1,518 rows</span></div>
+            <p>Under-hood analog thermal probe clamp spike at <code class="mono">86.7293 degC</code>.</p>
+          </article>
+          <article class="fault-item">
+            <div class="fault-top"><code class="fault-code mono">is_packet_dropout</code><span class="fault-count mono">1,080 rows</span></div>
+            <p>Full frame transmission loss normalized from raw <code class="mono">999</code> sentinels to <code class="mono">NaN</code> across all 26 channels.</p>
+          </article>
+          <article class="fault-item">
+            <div class="fault-top"><code class="fault-code mono">is_deoverlapped_anchor</code><span class="fault-count mono">18,858 rows</span></div>
+            <p>One midpoint snapshot per continuous episode to eliminate 0.10 s stride autocorrelation.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="schema" class="band">
+      <div class="container">
+        <div class="section-head">
+          <h2>Interactive 41-Column Schema Explorer</h2>
+          <p>Identical across the free 1,000-row sample and the full 144,000-window release (embedded in Schema.org <code class="mono">Dataset</code> JSON-LD on this page).</p>
+        </div>
+        <div class="schema-controls">
+          <div class="filter-tabs" role="tablist" aria-label="Schema column groups">
+            <button type="button" class="filter-tab" role="tab" aria-selected="true" data-filter="all">All (41)</button>
+            <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="indexing">Indexing (5)</button>
+            <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="telemetry">Telemetry (26)</button>
+            <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="derived">Derived (4)</button>
+            <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="fault_flag">Fault Flags (6)</button>
+          </div>
+          <input type="search" id="schema-search" class="search-input" placeholder="Filter columns (v_bus, adc, didt)..." aria-label="Filter schema columns" />
+        </div>
+        <div class="table-wrap schema-scroll">
+          <table>
+            <thead>
+              <tr><th>#</th><th>Column</th><th>Type</th><th>Group</th><th>Unit</th><th>Description</th></tr>
+            </thead>
+            <tbody id="schema-tbody">
+              <tr data-group="indexing" data-search="window_id indexing deterministic window identifier w000001..w144000 sorted by episode_id and step_in_episode."><td class="mono">01</td><td class="mono col-name">window_id</td><td class="mono">string</td><td><span class="tag tag-indexing">indexing</span></td><td class="mono">-</td><td>Deterministic window identifier W000001..W144000 sorted by episode_id and step_in_episode.</td></tr>
+<tr data-group="indexing" data-search="episode_id indexing reconstructed continuous trajectory segment id (ep_00001..ep_18858 valid, ep_18859..ep_19938 isolated packet dropouts)."><td class="mono">02</td><td class="mono col-name">episode_id</td><td class="mono">string</td><td><span class="tag tag-indexing">indexing</span></td><td class="mono">-</td><td>Reconstructed continuous trajectory segment ID (EP_00001..EP_18858 valid, EP_18859..EP_19938 isolated packet dropouts).</td></tr>
+<tr data-group="indexing" data-search="step_in_episode indexing 0-based chronological step index within each reconstructed episode (~0.10 s sliding-window stride)."><td class="mono">03</td><td class="mono col-name">step_in_episode</td><td class="mono">int32</td><td><span class="tag tag-indexing">indexing</span></td><td class="mono">step</td><td>0-based chronological step index within each reconstructed episode (~0.10 s sliding-window stride).</td></tr>
+<tr data-group="indexing" data-search="split indexing zero-leakage episode-grouped partition: train (80%), val (10%), or test (10%)."><td class="mono">04</td><td class="mono col-name">split</td><td class="mono">string</td><td><span class="tag tag-indexing">indexing</span></td><td class="mono">-</td><td>Zero-leakage episode-grouped partition: train (80%), val (10%), or test (10%).</td></tr>
+<tr data-group="telemetry" data-search="v_bus_mean_v telemetry window mean 12v dc bus voltage measured by ina219 high-side sensor (4 mv lsb)."><td class="mono">05</td><td class="mono col-name">v_bus_mean_v</td><td class="mono">float64</td><td><span class="tag tag-telemetry">telemetry</span></td><td class="mono">V</td><td>Window mean 12V DC bus voltage measured by INA219 high-side sensor (4 mV LSB).</td></tr>
+<tr data-group="telemetry" data-search="v_bus_std_v telemetry window standard deviation of 12v dc bus voltage."><td class="mono">06</td><td class="mono col-name">v_bus_std_v</td><td class="mono">float64</td><td><span class="tag tag-telemetry">telemetry</span></td><td class="mono">V</td><td>Window standard deviation of 12V DC bus voltage.</td></tr>
+<tr data-group="telemetry" data-search="v_bus_min_v telemetry window minimum 12v dc bus voltage (0.0 v indicates i2c zero-read brownout/glitch)."><td class="mono">07</td><td class="mono col-name">v_bus_min_v</td><td class="mono">float64</td><td><span class="tag tag-telemetry">telemetry</span></td><td class="mono">V</td><td>Window minimum 12V DC bus voltage (0.0 V indicates I2C zero-read brownout/glitch).</td></tr>
+<tr data-group="telemetry" data-search="v_bus_max_v telemetry window maximum 12v dc bus voltage (32.764 v indicates ina219 0xffff register spike)."><td class="mono">08</td><td class="mono col-name">v_bus_max_v</td><td class="mono">float64</td><td><span class="tag tag-telemetry">telemetry</span></td><td class="mono">V</td><td>Window maximum 12V DC bus voltage (32.764 V indicates INA219 0xFFFF register spike).</td></tr>
+<tr data-group="telemetry" data-search="shunt_current_mean_ma telemetry window mean auxiliary shunt current from ina219."><td class="mono">09</td><td class="mono col-name">shunt_current_mean_ma</td><td class="mono">float64</td><td><span class="tag tag-telemetry">telemetry</span></td><td class="mono">mA</td><td>Window mean auxiliary shunt current from INA219.</td></tr>
+<tr data-group="telemetry" data-search="shunt_current_std_ma telemetry window standard deviation of auxiliary shunt current."><td class="mono">10</td><td class="mono col-name">shunt_current_std_ma</td><td class="mono">float64</td><td><span class="tag tag-telemetry">telemetry</span></td><td class="mono">mA</td><td>Window standard deviation of auxiliary shunt current.</td></tr>
+<tr data-group="telemetry" data-search="branch1_current_mean_a telemetry window mean primary branch current from acs712-30a hall sensor via esp32 12-bit adc."><td class="mono">11</td><td class="mono col-name">branch1_current_mean_a</td><td class="mono">float64</td><td><span class="tag tag-telemetry">telemetry</span></td><td class="mono">A</td><td>Window mean primary branch current from ACS712-30A Hall sensor via ESP32 12-bit ADC.</td></tr>
+<tr data-group="telemetry" data-search="branch1_current_std_a telemetry window standard deviation of primary branch current."><td class="mono">12</td><td class="mono col-name">branch1_current_std_a</td><td class="mono">float64</td><td><span class="tag tag-telemetry">telemetry</span></td><td class="mono">A</td><td>Window standard deviation of primary branch current.</td></tr>
+<tr data-group="telemetry" data-search="branch1_current_max_a telemetry window maximum primary branch current (37.1212 a corresponds to adc=4095 rail clip)."><td class="mono">13</td><td class="mono col-name">branch1_current_max_a</td><td class="mono">float64</td><td><span class="tag tag-telemetry">telemetry</span></td><td class="mono">A</td><td>Window maximum primary branch current (37.1212 A corresponds to ADC=4095 rail clip).</td></tr>
+<tr data-group="telemetry" data-search="branch1_current_rms_a telemetry window rms primary branch current."><td class="mono">14</td><td class="mono col-name">branch1_current_rms_a</td><td class="mono">float64</td><td><span class="tag tag-telemetry">telemetry</span></td><td class="mono">A</td><td>Window RMS primary branch current.</td></tr>
+<tr data-group="telemetry" data-search="branch1_current_median_a telemetry window median primary branch current."><td class="mono">15</td><td class="mono col-name">branch1_current_median_a</td><td class="mono">float64</td><td><span class="tag tag-telemetry">telemetry</span></td><td class="mono">A</td><td>Window median primary branch current.</td></tr>
+<tr data-group="telemetry" data-search="branch1_current_mad_a telemetry window median absolute deviation (mad) of primary branch current."><td class="mono">16</td><td class="mono col-name">branch1_current_mad_a</td><td class="mono">float64</td><td><span class="tag tag-telemetry">telemetry</span></td><td class="mono">A</td><td>Window median absolute deviation (MAD) of primary branch current.</td></tr>
+<tr data-group="telemetry" data-search="branch1_outlier_frac telemetry fraction of intra-window samples flagged as statistical outliers on branch 1."><td class="mono">17</td><td class="mono col-name">branch1_outlier_frac</td><td class="mono">float64</td><td><span class="tag tag-telemetry">telemetry</span></td><td class="mono">ratio</td><td>Fraction of intra-window samples flagged as statistical outliers on branch 1.</td></tr>
+<tr data-group="telemetry" data-search="branch1_sat_frac telemetry fraction of intra-window samples saturated on branch 1."><td class="mono">18</td><td class="mono col-name">branch1_sat_frac</td><td class="mono">float64</td><td><span class="tag tag-telemetry">telemetry</span></td><td class="mono">ratio</td><td>Fraction of intra-window samples saturated on branch 1.</td></tr>
+<tr data-group="telemetry" data-search="branch1_adc_mean telemetry mean raw 12-bit esp32 adc count (0..4095) for branch 1 (i = 0.0183150179 * adc - 37.8787869167)."><td class="mono">19</td><td class="mono col-name">branch1_adc_mean</td><td class="mono">float64</td><td><span class="tag tag-telemetry">telemetry</span></td><td class="mono">counts</td><td>Mean raw 12-bit ESP32 ADC count (0..4095) for branch 1 (I = 0.0183150179 * ADC - 37.8787869167).</td></tr>
+<tr data-group="telemetry" data-search="branch2_current_mean_a telemetry window mean secondary branch current from second acs712-30a hall sensor."><td class="mono">20</td><td class="mono col-name">branch2_current_mean_a</td><td class="mono">float64</td><td><span class="tag tag-telemetry">telemetry</span></td><td class="mono">A</td><td>Window mean secondary branch current from second ACS712-30A Hall sensor.</td></tr>
+<tr data-group="telemetry" data-search="branch2_current_std_a telemetry window standard deviation of secondary branch current."><td class="mono">21</td><td class="mono col-name">branch2_current_std_a</td><td class="mono">float64</td><td><span class="tag tag-telemetry">telemetry</span></td><td class="mono">A</td><td>Window standard deviation of secondary branch current.</td></tr>
+<tr data-group="telemetry" data-search="branch_current_ratio telemetry ratio of secondary to primary branch mean current (branch2_current_mean_a / branch1_current_mean_a)."><td class="mono">22</td><td class="mono col-name">branch_current_ratio</td><td class="mono">float64</td><td><span class="tag tag-telemetry">telemetry</span></td><td class="mono">ratio</td><td>Ratio of secondary to primary branch mean current (branch2_current_mean_a / branch1_current_mean_a).</td></tr>
+<tr data-group="telemetry" data-search="temp_mean_c telemetry window mean under-hood analog thermal sensor temperature."><td class="mono">23</td><td class="mono col-name">temp_mean_c</td><td class="mono">float64</td><td><span class="tag tag-telemetry">telemetry</span></td><td class="mono">degC</td><td>Window mean under-hood analog thermal sensor temperature.</td></tr>
+<tr data-group="telemetry" data-search="temp_max_c telemetry window maximum under-hood thermal sensor temperature (86.7293 degc indicates sensor clamp/spike)."><td class="mono">24</td><td class="mono col-name">temp_max_c</td><td class="mono">float64</td><td><span class="tag tag-telemetry">telemetry</span></td><td class="mono">degC</td><td>Window maximum under-hood thermal sensor temperature (86.7293 degC indicates sensor clamp/spike).</td></tr>
+<tr data-group="telemetry" data-search="temp_slope_c_per_s telemetry linear thermal rate of change within the 4.0 s window."><td class="mono">25</td><td class="mono col-name">temp_slope_c_per_s</td><td class="mono">float64</td><td><span class="tag tag-telemetry">telemetry</span></td><td class="mono">degC/s</td><td>Linear thermal rate of change within the 4.0 s window.</td></tr>
+<tr data-group="telemetry" data-search="didt_peak_a_per_s telemetry peak intra-window current slew rate (di/dt), quantized at 0.091575 a/s."><td class="mono">26</td><td class="mono col-name">didt_peak_a_per_s</td><td class="mono">float64</td><td><span class="tag tag-telemetry">telemetry</span></td><td class="mono">A/s</td><td>Peak intra-window current slew rate (di/dt), quantized at 0.091575 A/s.</td></tr>
+<tr data-group="telemetry" data-search="didt_std_a_per_s telemetry standard deviation of intra-window current slew rate (di/dt)."><td class="mono">27</td><td class="mono col-name">didt_std_a_per_s</td><td class="mono">float64</td><td><span class="tag tag-telemetry">telemetry</span></td><td class="mono">A/s</td><td>Standard deviation of intra-window current slew rate (di/dt).</td></tr>
+<tr data-group="telemetry" data-search="load_impedance_median_ohm telemetry median apparent bus load impedance (v_bus / i_branch1); nan on packet_dropout rows."><td class="mono">28</td><td class="mono col-name">load_impedance_median_ohm</td><td class="mono">float64</td><td><span class="tag tag-telemetry">telemetry</span></td><td class="mono">ohm</td><td>Median apparent bus load impedance (V_bus / I_branch1); NaN on packet_dropout rows.</td></tr>
+<tr data-group="telemetry" data-search="sample_dropout_frac telemetry fraction of dropped intra-window samples within the 4.0 s buffer."><td class="mono">29</td><td class="mono col-name">sample_dropout_frac</td><td class="mono">float64</td><td><span class="tag tag-telemetry">telemetry</span></td><td class="mono">ratio</td><td>Fraction of dropped intra-window samples within the 4.0 s buffer.</td></tr>
+<tr data-group="telemetry" data-search="shunt_power_mean_w telemetry mean auxiliary shunt electrical power (v_bus * i_shunt) computed intra-window."><td class="mono">30</td><td class="mono col-name">shunt_power_mean_w</td><td class="mono">float64</td><td><span class="tag tag-telemetry">telemetry</span></td><td class="mono">W</td><td>Mean auxiliary shunt electrical power (V_bus * I_shunt) computed intra-window.</td></tr>
+<tr data-group="derived" data-search="v_sag_depth_v derived transient voltage sag depth: v_bus_mean_v - v_bus_min_v."><td class="mono">31</td><td class="mono col-name">v_sag_depth_v</td><td class="mono">float64</td><td><span class="tag tag-derived">derived</span></td><td class="mono">V</td><td>Transient voltage sag depth: v_bus_mean_v - v_bus_min_v.</td></tr>
+<tr data-group="derived" data-search="v_ripple_span_v derived peak-to-peak intra-window voltage span: v_bus_max_v - v_bus_min_v."><td class="mono">32</td><td class="mono col-name">v_ripple_span_v</td><td class="mono">float64</td><td><span class="tag tag-derived">derived</span></td><td class="mono">V</td><td>Peak-to-peak intra-window voltage span: v_bus_max_v - v_bus_min_v.</td></tr>
+<tr data-group="derived" data-search="branch1_crest_factor derived branch 1 current crest factor: branch1_current_max_a / branch1_current_rms_a."><td class="mono">33</td><td class="mono col-name">branch1_crest_factor</td><td class="mono">float64</td><td><span class="tag tag-derived">derived</span></td><td class="mono">ratio</td><td>Branch 1 current crest factor: branch1_current_max_a / branch1_current_rms_a.</td></tr>
+<tr data-group="derived" data-search="bus_regime derived operating regime: regulated_alternator_charge, battery_or_marginal_charge, heavy_load_sag, sensor_voltage_glitch, or packet_dropout."><td class="mono">34</td><td class="mono col-name">bus_regime</td><td class="mono">string</td><td><span class="tag tag-derived">derived</span></td><td class="mono">-</td><td>Operating regime: regulated_alternator_charge, battery_or_marginal_charge, heavy_load_sag, sensor_voltage_glitch, or packet_dropout.</td></tr>
+<tr data-group="fault_flag" data-search="is_packet_dropout fault_flag 1 when full telemetry window packet failed (all 26 telemetry channels nan; 1,080 rows)."><td class="mono">35</td><td class="mono col-name">is_packet_dropout</td><td class="mono">int8</td><td><span class="tag tag-fault_flag">fault_flag</span></td><td class="mono">0/1</td><td>1 when full telemetry window packet failed (all 26 telemetry channels NaN; 1,080 rows).</td></tr>
+<tr data-group="fault_flag" data-search="is_i2c_ov_spike fault_flag 1 when ina219 recorded a 0xffff register spike (v_bus_max_v &gt;= 32.76 v; 1,670 rows)."><td class="mono">36</td><td class="mono col-name">is_i2c_ov_spike</td><td class="mono">int8</td><td><span class="tag tag-fault_flag">fault_flag</span></td><td class="mono">0/1</td><td>1 when INA219 recorded a 0xFFFF register spike (v_bus_max_v &gt;= 32.76 V; 1,670 rows).</td></tr>
+<tr data-group="fault_flag" data-search="is_i2c_uv_zero fault_flag 1 when ina219 recorded a zero-voltage glitch/brownout (v_bus_min_v == 0.0 v; 1,843 rows)."><td class="mono">37</td><td class="mono col-name">is_i2c_uv_zero</td><td class="mono">int8</td><td><span class="tag tag-fault_flag">fault_flag</span></td><td class="mono">0/1</td><td>1 when INA219 recorded a zero-voltage glitch/brownout (v_bus_min_v == 0.0 V; 1,843 rows).</td></tr>
+<tr data-group="fault_flag" data-search="is_adc_clipped fault_flag 1 when esp32 12-bit adc hit 4095 ceiling (branch1_current_max_a &gt;= 37.12 a; 3,470 rows)."><td class="mono">38</td><td class="mono col-name">is_adc_clipped</td><td class="mono">int8</td><td><span class="tag tag-fault_flag">fault_flag</span></td><td class="mono">0/1</td><td>1 when ESP32 12-bit ADC hit 4095 ceiling (branch1_current_max_a &gt;= 37.12 A; 3,470 rows).</td></tr>
+<tr data-group="fault_flag" data-search="is_temp_spike fault_flag 1 when thermal channel hit clamp/spike ceiling (temp_max_c &gt;= 86.72 degc; 1,518 rows)."><td class="mono">39</td><td class="mono col-name">is_temp_spike</td><td class="mono">int8</td><td><span class="tag tag-fault_flag">fault_flag</span></td><td class="mono">0/1</td><td>1 when thermal channel hit clamp/spike ceiling (temp_max_c &gt;= 86.72 degC; 1,518 rows).</td></tr>
+<tr data-group="fault_flag" data-search="has_sensor_fault fault_flag 1 if any of the 5 hardware fault/glitch flags is active (9,411 rows); 0 for pure glitch-free rows (134,589 rows)."><td class="mono">40</td><td class="mono col-name">has_sensor_fault</td><td class="mono">int8</td><td><span class="tag tag-fault_flag">fault_flag</span></td><td class="mono">0/1</td><td>1 if any of the 5 hardware fault/glitch flags is active (9,411 rows); 0 for pure glitch-free rows (134,589 rows).</td></tr>
+<tr data-group="indexing" data-search="is_deoverlapped_anchor indexing 1 on the midpoint snapshot of each valid continuous episode (18,858 rows) to filter out sliding-window overlap."><td class="mono">41</td><td class="mono col-name">is_deoverlapped_anchor</td><td class="mono">int8</td><td><span class="tag tag-indexing">indexing</span></td><td class="mono">0/1</td><td>1 on the midpoint snapshot of each valid continuous episode (18,858 rows) to filter out sliding-window overlap.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="quickstart" class="band band-alt">
+      <div class="container">
+        <div class="section-head">
+          <h2>60-Second Quickstart, Leakage Audit CLI &amp; Citation</h2>
+          <p>Inspect the 1k sample with zero signup, or audit your own CSV/Parquet sliding-window pipeline with <a href="https://github.com/651Shadow/autobus-12v-benchmark/blob/main/scripts/check_window_leakage.py" target="_blank" rel="noopener noreferrer">check_window_leakage.py</a>.</p>
+        </div>
+
+        <div class="code-panel">
+          <div class="code-head">
+            <span class="mono">Python / DuckDB / Leakage Auditor CLI</span>
+            <button type="button" class="copy-btn" data-copy-target="qs-code">Copy snippet</button>
+          </div>
+          <pre id="qs-code" class="mono">import pandas as pd
+
+df = pd.read_parquet("hf://datasets/651shadow/autobus-12v-sensor-fault-sample/autobus_12v_sample_1000.parquet")
+print(df.shape, df["has_sensor_fault"].value_counts().to_dict())
+
+# Audit any sliding-window dataset in 60 seconds:
+# git clone https://github.com/651Shadow/autobus-12v-benchmark.git
+# python scripts/check_window_leakage.py --demo</pre>
+        </div>
+
+        <div class="code-panel">
+          <div class="code-head">
+            <span class="mono">BibTeX Citation</span>
+            <button type="button" class="copy-btn" data-copy-target="bib-code">Copy BibTeX</button>
+          </div>
+          <pre id="bib-code" class="mono">@dataset{autobus_12v_2026,
+  author       = {AutoBus Data},
+  title        = {AutoBus-12V: Real-World 12V Automotive DC Bus and Microcontroller Sensor Fault Telemetry Benchmark},
+  year         = {2026},
+  version      = {1.0.0},
+  url          = {https://651shadow.github.io/autobus-12v-benchmark/}
+}</pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>AutoBus Data | AutoBus-12V v1.0.0</span>
+      <span>
+        <a href="https://github.com/651Shadow/autobus-12v-benchmark" target="_blank" rel="noopener noreferrer">GitHub</a> |
+        <a href="https://github.com/651Shadow/autobus-12v-benchmark/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer">Release v1.0.0</a> |
+        <a href="https://huggingface.co/datasets/651shadow/autobus-12v-sensor-fault-sample" target="_blank" rel="noopener noreferrer">Hugging Face</a> |
+        <a href="https://www.kaggle.com/datasets/shadow651/autobus-12v-automotive-bus-and-sensor-fault-1k" target="_blank" rel="noopener noreferrer">Kaggle</a> |
+        <a href="https://www.kaggle.com/code/shadow651/autobus-12v-hardware-fault-eda-baseline" target="_blank" rel="noopener noreferrer">EDA Notebook</a> |
+        <a href="https://651shadow.gumroad.com/l/autobus-12v?utm_source=gh_pages" target="_blank" rel="noopener noreferrer">Gumroad Full Release</a>
+      </span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var toggle = document.getElementById("theme-toggle");
+      function currentTheme() {
+        var explicit = root.getAttribute("data-theme");
+        if (explicit === "light" || explicit === "dark") return explicit;
+        return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      function syncLabel() {
+        if (toggle) toggle.textContent = currentTheme() === "dark" ? "Light mode" : "Dark mode";
+      }
+      if (toggle) {
+        syncLabel();
+        toggle.addEventListener("click", function () {
+          root.setAttribute("data-theme", currentTheme() === "dark" ? "light" : "dark");
+          syncLabel();
+        });
+      }
+
+      var tabs = document.querySelectorAll("[data-filter]");
+      var searchInput = document.getElementById("schema-search");
+      var rows = document.querySelectorAll("#schema-tbody tr");
+      var activeFilter = "all";
+      function applyFilter() {
+        var q = (searchInput ? searchInput.value : "").trim().toLowerCase();
+        rows.forEach(function (row) {
+          var okGroup = activeFilter === "all" || row.getAttribute("data-group") === activeFilter;
+          var okSearch = !q || (row.getAttribute("data-search") || "").indexOf(q) !== -1;
+          row.hidden = !(okGroup && okSearch);
+        });
+      }
+      tabs.forEach(function (tab) {
+        tab.addEventListener("click", function () {
+          activeFilter = tab.getAttribute("data-filter") || "all";
+          tabs.forEach(function (t) { t.setAttribute("aria-selected", t === tab ? "true" : "false"); });
+          applyFilter();
+        });
+      });
+      if (searchInput) searchInput.addEventListener("input", applyFilter);
+
+      document.querySelectorAll("[data-copy-target]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var el = document.getElementById(btn.getAttribute("data-copy-target"));
+          if (el && navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(el.textContent || "").then(function () {
+              var prev = btn.textContent;
+              btn.textContent = "Copied";
+              setTimeout(function () { btn.textContent = prev; }, 1500);
+            }).catch(function () {});
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -2,11 +2,11 @@
 
 ![AutoBus-12V Hardware Fault Benchmark](assets/cover_1280x720.png)
 
-**Publisher:** AutoBus Data | **Kaggle Usability:** `10.0 / 10` | **Starter Notebook:** [Hardware Fault EDA & Leakage-Free Baseline](https://www.kaggle.com/code/shadow651/autobus-12v-hardware-fault-eda-baseline)
+**Publisher:** AutoBus Data | **Adoption:** `160+` sample downloads (`142+` Hugging Face, `19+` Kaggle) | **Kaggle Usability:** `10.0 / 10` | **Interactive Schema.org Portal:** [Datasheet & 41-Col Explorer](https://651shadow.github.io/autobus-12v-benchmark/)
 
 This repository hosts the **free 1,000-row `test`-split preview** (`935` clean + `65` labeled hardware sensor faults). Need all **144,000 windows** across `train` / `val` / `test` for real model training or commercial QA?
 
-- **B2B Teams & Procurement:** [Download 1-Page B2B Technical & Procurement Data Sheet (PDF)](docs/AutoBus-12V_B2B_Datasheet.pdf) (instant PDF receipt & VAT invoice, one-time license, **14-day schema-fit refund guarantee**)
+- **Interactive Benchmark Portal & Direct PDF:** [AutoBus-12V Schema.org Portal](https://651shadow.github.io/autobus-12v-benchmark/) · [Download 1-Page B2B Technical & Procurement Data Sheet (PDF)](https://651shadow.github.io/autobus-12v-benchmark/AutoBus-12V_B2B_Datasheet.pdf) (instant PDF receipt & VAT invoice, one-time license, **14-day schema-fit refund guarantee**)
 - **Free Engineering Tool:** [Audit Your Own Sliding-Window Dataset for Leakage in 60s](scripts/check_window_leakage.py) (`python scripts/check_window_leakage.py --demo`)
 
 | Feature | Free 1k Preview (This Repo) | Full 144k Commercial Benchmark |
