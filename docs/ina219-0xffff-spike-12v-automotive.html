@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>INA219 0xFFFF (32.764 V) Spikes &amp; 0x0000 Brownouts on a Live 12V Automotive Bus | AutoBus Data</title>
+  <meta name="description" content="Empirical counts and electrical signatures of 1,670 INA219 0xFFFF (32.764 V) register spikes and 1,843 0x0000 zero-read faults captured across 144,000 real 12V sedan telemetry windows." />
+  <meta name="keywords" content="INA219 0xFFFF 32.764V spike, INA219 0.0V zero read, 12V automotive I2C glitch, ESP32 INA219 dataset" />
+  <meta name="google-site-verification" content="USWeq46o7iQoooTi5QAKrX0TuXuualZv9XETzjBEPnE" />
+  <link rel="canonical" href="https://651shadow.github.io/autobus-12v-benchmark/ina219-0xffff-spike-12v-automotive.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Anatomy of INA219 I2C Bus Register Glitches: 0xFFFF (32.764 V) &amp; 0x0000 Faults" />
+  <meta property="og:description" content="Empirical counts and electrical signatures of 1,670 INA219 0xFFFF (32.764 V) register spikes and 1,843 0x0000 zero-read faults captured across 144,000 real 12V sedan telemetry windows." />
+  <meta property="og:url" content="https://651shadow.github.io/autobus-12v-benchmark/ina219-0xffff-spike-12v-automotive.html" />
+  <meta property="og:image" content="https://raw.githubusercontent.com/651Shadow/autobus-12v-benchmark/main/assets/cover_1280x720.png" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Anatomy of INA219 I2C Bus Register Glitches: 0xFFFF (32.764 V) & 0x0000 Faults",
+  "description": "Empirical counts and electrical signatures of 1,670 INA219 0xFFFF (32.764 V) register spikes and 1,843 0x0000 zero-read faults captured across 144,000 real 12V sedan telemetry windows.",
+  "author": {
+    "@type": "Organization",
+    "name": "AutoBus Data",
+    "url": "https://651shadow.github.io/autobus-12v-benchmark/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "AutoBus Data",
+    "url": "https://651shadow.github.io/autobus-12v-benchmark/"
+  },
+  "datePublished": "2026-12-09",
+  "dateModified": "2026-12-09",
+  "mainEntityOfPage": "https://651shadow.github.io/autobus-12v-benchmark/ina219-0xffff-spike-12v-automotive.html",
+  "about": {
+    "@type": "Dataset",
+    "name": "AutoBus-12V Benchmark",
+    "identifier": "https://doi.org/10.5281/zenodo.24971218",
+    "url": "https://651shadow.github.io/autobus-12v-benchmark/"
+  }
+}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f7f9; --surface: #ffffff; --surface-alt: #eef1f5; --surface-code: #0f172a;
+      --ink: #0f172a; --ink-muted: #475569; --border: #d5dce6;
+      --accent: #b45309; --accent-hover: #92400e; --accent-ink: #ffffff;
+      --accent-tint: #fef3c7; --accent-tint-ink: #78350f; --radius: 6px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0b0f17; --surface: #121826; --surface-alt: #1a2234; --surface-code: #070a10;
+        --ink: #f1f5f9; --ink-muted: #cbd5e1; --border: #263248;
+        --accent: #d97706; --accent-hover: #f59e0b; --accent-ink: #0b0f17;
+        --accent-tint: #451a03; --accent-tint-ink: #fde68a;
+      }
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: var(--bg); color: var(--ink); line-height: 1.65; font-size: 16px; }
+    .mono { font-family: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
+    a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+    .container { max-width: 920px; margin: 0 auto; padding: 0 20px; }
+    .topbar { background: var(--surface); border-bottom: 1px solid var(--border); }
+    .topbar-inner { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 56px; flex-wrap: wrap; padding: 8px 0; }
+    .brand { color: var(--ink); font-weight: 700; text-decoration: none; }
+    .btn-primary { display: inline-flex; align-items: center; background: var(--accent); color: var(--accent-ink); border: 1px solid var(--accent); border-radius: var(--radius); padding: 9px 15px; font-weight: 600; font-size: 14px; text-decoration: none; }
+    .btn-secondary { display: inline-flex; align-items: center; background: var(--surface); color: var(--ink); border: 1px solid var(--border); border-radius: var(--radius); padding: 9px 15px; font-weight: 500; font-size: 14px; text-decoration: none; }
+    main { padding: 34px 0 56px; }
+    .kicker { display: inline-block; padding: 4px 10px; border-radius: var(--radius); background: var(--accent-tint); color: var(--accent-tint-ink); font-size: 12.5px; font-weight: 600; margin-bottom: 12px; }
+    h1 { margin: 0 0 14px; font-size: clamp(1.65rem, 3vw, 2.25rem); line-height: 1.2; }
+    h2 { margin: 28px 0 10px; font-size: 20px; }
+    p { color: var(--ink-muted); margin: 0 0 14px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin: 22px 0 28px; }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); margin: 18px 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; text-align: left; }
+    th, td { padding: 10px 14px; border-bottom: 1px solid var(--border); }
+    th { background: var(--surface-alt); font-weight: 600; }
+    .code-panel { margin: 22px 0; background: var(--surface-code); color: #e2e8f0; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+    .code-head { padding: 10px 14px; border-bottom: 1px solid #1e293b; font-size: 13px; color: #cbd5e1; }
+    pre { margin: 0; padding: 14px; overflow-x: auto; font-size: 13.5px; line-height: 1.5; }
+    .callout { background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: var(--radius); padding: 16px 18px; margin-top: 28px; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="./index.html">AutoBus Data | Benchmark Portal</a>
+      <div class="cta-row" style="margin:0;">
+        <a class="btn-secondary" href="./index.html#schema">41-Col Schema</a>
+        <a class="btn-primary" href="https://651shadow.gumroad.com/l/autobus-12v?utm_source=gh_pages_guide" target="_blank" rel="noopener noreferrer">Full 144k Dataset ($39 / $179 / $499)</a>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+    <span class="kicker mono">Hardware Bus Forensics | INA219 I2C Diagnostics</span>
+    <h1>Anatomy of INA219 I2C Bus Register Glitches: 0xFFFF (32.764 V) &amp; 0x0000 Faults</h1>
+    <p>The TI INA219 high-side I2C current and bus-voltage monitor operates at a fixed 4 mV LSB resolution up to 32.764 V (15-bit range, register overflow 0xFFFF after bit-shift). Under engine vibration, alternator transients, and ignition inductive kicks, I2C read corruption creates discrete register snaps rather than smooth Gaussian drift.</p>
+    <div class="cta-row">
+      <a class="btn-secondary" href="https://doi.org/10.5281/zenodo.24971218" target="_blank" rel="noopener noreferrer">Zenodo DOI: 10.5281/zenodo.24971218</a>
+      <a class="btn-secondary" href="https://huggingface.co/datasets/651shadow/autobus-12v-sensor-fault-sample" target="_blank" rel="noopener noreferrer">Free 1k Sample (Hugging Face)</a>
+      <a class="btn-secondary" href="./AutoBus-12V_B2B_Datasheet.pdf" download>Download B2B Datasheet PDF</a>
+    </div>
+
+        <h2>Observed Clean vs. Fault Regimes Over 4.0 Hours</h2>
+        <p>Across 134,589 zero-NaN baseline windows (has_sensor_fault == 0), bus voltage spans 9.258 V to 14.376 V (mean 13.62 V) in crisp 4 mV quantization steps with load current transients reaching 307.51 A/s di/dt. Inside the 9,411 labeled hardware-fault windows, two distinct INA219 register failure modes appear repeatedly:</p>
+        <h2>Why Anomaly Models Fail Without Hardware-Quantized Faults</h2>
+        <p>Models trained only on synthetic Gaussian perturbations learn smooth outliers and miss crisp hexadecimal boundary traps (0x0000 and 0xFFFF) or short I2C bursts buried inside normal 13.62 V cranking and idle curves. The free 1,000-row AutoBus-12V sample includes &gt;=10 labeled windows of every fault mode; the full 144k release contains all 3,513 INA219 register fault windows across 18,858 episodes.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Fault Flag</th><th>Full 144k Rows</th><th>Deterministic Signature</th><th>Physical / Register Cause</th></tr></thead>
+        <tbody>
+            <tr><td>is_i2c_ov_spike</td><td>1,670 windows</td><td>v_bus_max_v == 32.764 V</td><td>INA219 bus register 0xFFFF full-scale saturation</td></tr>
+            <tr><td>is_i2c_uv_zero</td><td>1,843 windows</td><td>v_bus_min_v == 0.0 V</td><td>INA219 0x0000 zero-read / brownout drop</td></tr>
+            <tr><td>has_sensor_fault == 0</td><td>134,589 windows</td><td>9.258 to 14.376 V (mean 13.62 V)</td><td>Clean 4 mV LSB bus operation (0 NaNs)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="code-panel">
+      <div class="code-head mono">Inspect Real INA219 Fault Windows from the Free 1k Sample</div>
+      <pre class="mono">import pandas as pd
+
+df = pd.read_parquet(&quot;hf://datasets/651shadow/autobus-12v-sensor-fault-sample/autobus_12v_sample_1000.parquet&quot;)
+ov = df[df[&quot;is_i2c_ov_spike&quot;] == 1][[&quot;window_id&quot;, &quot;v_bus_mean_v&quot;, &quot;v_bus_max_v&quot;]]
+uv = df[df[&quot;is_i2c_uv_zero&quot;] == 1][[&quot;window_id&quot;, &quot;v_bus_mean_v&quot;, &quot;v_bus_min_v&quot;]]
+print(&quot;0xFFFF spikes:&quot;, len(ov), &quot;0x0000 drops:&quot;, len(uv))</pre>
+    </div>
+
+    <div class="callout">
+      <strong>Need full-scale train / val / test splits for production model QA?</strong>
+      <p style="margin-top:6px;">Get all <strong>144,000 windows x 41 columns</strong> (18,858 chronological episodes, ZSTD-19 Parquet + UTF-8 CSV + quickstart.py, instant PDF VAT invoice, 14-day schema-fit refund guarantee) on <a href="https://651shadow.gumroad.com/l/autobus-12v?utm_source=gh_pages_guide" target="_blank" rel="noopener noreferrer">Gumroad ($39 Personal / $179 Team / $499 Enterprise)</a>, or inspect the full schema at <a href="./index.html">AutoBus-12V Benchmark Portal</a>.</p>
+    </div>
+  </main>
+</body>
+</html>

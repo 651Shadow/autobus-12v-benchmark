@@ -660,6 +660,7 @@
       <nav class="nav-links" aria-label="Section links">
         <a href="#forensics">Fault Forensics</a>
         <a href="#schema">41-Column Schema</a>
+        <a href="#guides">Field Guides</a>
         <a href="#quickstart">Quickstart &amp; Cite</a>
         <a href="https://github.com/651Shadow/autobus-12v-benchmark" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="https://huggingface.co/datasets/651shadow/autobus-12v-sensor-fault-sample" target="_blank" rel="noopener noreferrer">Hugging Face</a>
@@ -679,7 +680,7 @@
             <span><strong>144,000 x 41</strong> windows</span>
             <span><strong>18,858</strong> episode splits</span>
             <span><strong>Kaggle 10.0/10</strong> usability</span>
-            <span><strong>160+</strong> sample downloads</span>
+            <span><strong>200+</strong> sample downloads</span>
             <span><strong>DOI:</strong> <a href="https://doi.org/10.5281/zenodo.24971218" target="_blank" rel="noopener noreferrer">10.5281/zenodo.24971218</a></span>
           </div>
           <h1>AutoBus-12V: Real-World 12V Automotive DC Bus &amp; Microcontroller Sensor Fault Benchmark</h1>
@@ -902,6 +903,25 @@ print(df.shape, df["has_sensor_fault"].value_counts().to_dict())
   doi          = {10.5281/zenodo.24971218},
   url          = {https://doi.org/10.5281/zenodo.24971218}
 }</pre>
+        </div>
+
+        <div id="guides" class="section-head" style="margin-top: 38px;">
+          <h2>Technical Field Guides (Embedded ML &amp; 12V Forensics)</h2>
+          <p>Deep-dive notes from the AutoBus-12V hardware capture and validation benchmark.</p>
+        </div>
+        <div class="fault-grid">
+          <article class="fault-item">
+            <div class="fault-top"><span class="fault-code mono">ML Validation</span><span class="fault-count mono">+7.67 F1</span></div>
+            <p><a href="./sliding-window-data-leakage-groupkfold.html"><strong>Sliding-Window Data Leakage &amp; GroupKFold CLI</strong></a>: Why 97.5% overlapping windows break random StratifiedKFold and how to audit any CSV/Parquet dataset in 60 seconds.</p>
+          </article>
+          <article class="fault-item">
+            <div class="fault-top"><span class="fault-code mono">I2C Telemetry</span><span class="fault-count mono">0xFFFF / 0x0000</span></div>
+            <p><a href="./ina219-0xffff-spike-12v-automotive.html"><strong>INA219 32.764 V Spikes &amp; 0.0 V Brownouts</strong></a>: Quantifying 1,670 register overflow glitches and 1,843 zero-read events on a live 12V sedan bus.</p>
+          </article>
+          <article class="fault-item">
+            <div class="fault-top"><span class="fault-code mono">ADC &amp; Hall Sensor</span><span class="fault-count mono">ADC = 4095</span></div>
+            <p><a href="./esp32-acs712-automotive-current-clipping.html"><strong>ESP32 12-Bit ADC Clipping on Dual ACS712-30A</strong></a>: Handling 37.1212 A saturation rails, 86.7293 degC thermistor clamps, and raw 999 dropouts.</p>
+          </article>
         </div>
       </div>
     </section>

@@ -4,7 +4,7 @@
 
 ![AutoBus-12V Hardware Fault Benchmark](assets/cover_1280x720.png)
 
-**Publisher:** AutoBus Data | **Adoption:** `160+` sample downloads (`142+` Hugging Face, `19+` Kaggle) | **Kaggle Usability:** `10.0 / 10` | **Interactive Schema.org Portal:** [Datasheet & 41-Col Explorer](https://651shadow.github.io/autobus-12v-benchmark/)
+**Publisher:** AutoBus Data | **Adoption:** `200+` sample downloads (`180+` Hugging Face, `20` Kaggle, `6+` Zenodo) | **Kaggle Usability:** `10.0 / 10` | **Interactive Schema.org Portal:** [Datasheet & 41-Col Explorer](https://651shadow.github.io/autobus-12v-benchmark/) | **Field Guides:** [Overlap Leakage](https://651shadow.github.io/autobus-12v-benchmark/sliding-window-data-leakage-groupkfold.html) · [INA219 0xFFFF](https://651shadow.github.io/autobus-12v-benchmark/ina219-0xffff-spike-12v-automotive.html) · [ESP32 ADC Clip](https://651shadow.github.io/autobus-12v-benchmark/esp32-acs712-automotive-current-clipping.html)
 
 This repository hosts the **free 1,000-row `test`-split preview** (`935` clean + `65` labeled hardware sensor faults). Need all **144,000 windows** across `train` / `val` / `test` for real model training or commercial QA?
 

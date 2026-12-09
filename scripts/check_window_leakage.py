@@ -345,6 +345,10 @@ def print_report(result: dict) -> None:
             "Recommendation: Keep group-aware splitting enabled to guarantee zero "
             "window-overlap leakage in production CI."
         )
+    print(dash)
+    print("Benchmark : AutoBus-12V (DOI: https://doi.org/10.5281/zenodo.24971218)")
+    print("Full 144k : 18,858 train/val/test episodes -> https://651shadow.gumroad.com/l/autobus-12v?utm_source=leakage_cli")
+    print("Portal    : https://651shadow.github.io/autobus-12v-benchmark/")
 
 
 def parse_args(argv: Optional[Sequence[str]] = None) -> argparse.Namespace:
